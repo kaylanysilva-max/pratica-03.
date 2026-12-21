@@ -1,0 +1,422 @@
+html {
+  font-size: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+/* Etapa 1: border-box em todos os elementos e pseudo-elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Body sem margem padrão */
+body {
+  margin: 0;
+}
+
+/* Foco visível para acessibilidade (Preparação e Etapa 12) */
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Estilos gerais de tipografia e estrutura */
+h1, h2, h3 {
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.cabecalho {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.identificacao {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0369a1;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+.cabecalho nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.cabecalho nav a {
+  text-decoration: none;
+  color: #0369a1;
+  background-color: #e0f2fe;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.cabecalho nav a:hover {
+  background-color: #bae6fd;
+}
+
+.etapa {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: #475569;
+  background-color: #f1f5f9;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #94a3b8;
+  border-radius: 4px;
+}
+
+.rodape {
+  text-align: center;
+  padding: 1.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   ETAPA 1: CONFIGURE O MODELO DE CAIXAS
+   ========================================================= */
+.amostra-box {
+  width: 240px;
+  padding: 20px;
+  border: 4px solid #0369a1;
+  margin: 12px;
+  background-color: #e0f2fe;
+  font-weight: 500;
+}
+
+.caixa-conteudo {
+  box-sizing: content-box;
+}
+
+.caixa-borda {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   ETAPA 2: DEFINA LARGURA, CARTÕES E MARGENS
+   ========================================================= */
+.pagina {
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.atividade {
+  /* Etapa 7: position relative para ancorar o .selo */
+  position: relative;
+  margin: 1.5rem 0;
+  /* Etapa 2 pediu 1.5rem, Etapa 7 altera o padding superior para 4rem */
+  padding: 4rem 1.5rem 1.5rem 1.5rem;
+  border: 2px solid #cbd5e1;
+  min-height: 10rem;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.atividade h3 {
+  margin-top: 0;
+}
+
+.metadados {
+  font-size: 0.875rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.colapso {
+  display: flow-root;
+  background-color: #f1f5f9;
+  border: 1px dashed #94a3b8;
+}
+
+.margem-a {
+  margin: 0 0 24px;
+  background-color: #fef08a;
+}
+
+.margem-b {
+  margin: 40px 0 0;
+  background-color: #fed7aa;
+}
+
+.area-teste {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   ETAPA 3: COMPARE EM E REM
+   ========================================================= */
+.unidade-em,
+.unidade-rem {
+  font-size: 20px;
+  background-color: #dcfce7;
+  border: 1px solid #16a34a;
+  margin-bottom: 0.75rem;
+}
+
+.unidade-em {
+  padding: 1em;
+}
+
+.unidade-rem {
+  padding: 1rem;
+}
+
+/* =========================================================
+   ETAPA 4: TESTE DIMENSÕES PERCENTUAIS
+   ========================================================= */
+.medida-pai {
+  width: 240px;
+  max-width: 100%;
+  height: 160px;
+  background-color: #e2e8f0;
+  border: 2px solid #475569;
+}
+
+.medida-filho {
+  width: 50%;
+  height: 50%;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background-color: #38bdf8;
+  color: #0c4a6e;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   ETAPA 5: CONTROLE O CONTEÚDO EXCEDENTE
+   ========================================================= */
+.avisos {
+  width: 90%;
+  max-width: 28rem;
+  min-height: 6rem;
+  max-height: 9rem;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #fffbeb;
+}
+
+/* =========================================================
+   ETAPA 6: COMPARE FLUXO NORMAL E POSICIONAMENTO RELATIVO
+   ========================================================= */
+.palco-fluxo {
+  min-height: 230px;
+  position: relative;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.fluxo-a,
+.fluxo-b,
+.fluxo-c {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  width: 140px;
+}
+
+.fluxo-a {
+  background-color: #bae6fd;
+  border: 1px solid #0284c7;
+}
+
+.fluxo-b {
+  position: relative;
+  top: 12px;
+  left: 16px;
+  background-color: #fde047;
+  border: 1px solid #ca8a04;
+}
+
+.fluxo-c {
+  background-color: #bbf7d0;
+  border: 1px solid #16a34a;
+}
+
+/* =========================================================
+   ETAPA 7: POSICIONE OS SELOS DOS CARTÕES
+   ========================================================= */
+.selo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: #0369a1;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   ETAPA 8: POSICIONE O INDICADOR FIXO (E ESTILO DO IFRAME)
+   ========================================================= */
+.quadro-fixo {
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.janela-fixa {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: none;
+}
+
+/* Estilos aplicados dentro de caixas-posicionamento-fixo.html */
+.documento-fixo {
+  padding: 1rem 1.5rem 3.5rem 1rem; /* Espaço inferior e lateral preservados */
+  background-color: #ffffff;
+}
+
+.documento-fixo .indicador-fixo {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   ETAPA 9: CRIE A ROLAGEM COM TÍTULO ADERENTE
+   ========================================================= */
+.programacao-rolavel {
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0 1rem 1rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.titulo-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #e0f2fe; /* Fundo opaco obrigatório */
+  padding: 0.6rem 0.75rem;
+  margin: 0 -1rem 0.75rem -1rem;
+  border-bottom: 1px solid #7dd3fc;
+}
+
+/* =========================================================
+   ETAPA 10: USE FLOAT, CLEAR E CONTENÇÃO
+   ========================================================= */
+.noticia {
+  display: flow-root;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.noticia h3 {
+  margin-top: 0;
+}
+
+.mapa-evento {
+  float: left;
+  width: 112px;
+  height: 140px;
+  margin: 0 1rem 0.5rem 0;
+}
+
+.encerramento-noticia {
+  clear: both;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+/* =========================================================
+   ETAPA 11: ORGANIZE AS CAMADAS SOBREPOSTAS
+   ========================================================= */
+.pilha {
+  min-height: 15rem;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.grupo-a,
+.filho-a,
+.grupo-b {
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.grupo-a {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 60%;
+  height: 9rem;
+  z-index: 1;
+  background-color: #bae6fd;
+  border: 2px solid #0284c7;
+}
+
+.filho-a {
+  position: absolute;
+  top: 3rem;
+  left: 40%;
+  width: 80%;
+  height: 7rem;
+  z-index: 99;
+  background-color: #fef08a;
+  border: 2px solid #ca8a04;
+}
+
+.grupo-b {
+  position: absolute;
+  top: 5rem;
+  right: 0.5rem;
+  width: 52%;
+  height: 8rem;
+  z-index: 2;
+  background-color: #fecdd3;
+  border: 2px solid #e11d48;
+}
